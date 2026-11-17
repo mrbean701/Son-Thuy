@@ -1,0 +1,24 @@
+{
+  "model": "skm/gpt-image-2.6-flare",
+  "prompt": "Flat 2D game sprite illustration, comic ink line art: bold clean dark outlines, flat cel color fills with ONE soft shadow tone only, no gradients, no airbrush, no texture noise. Full body, centered, feet/paws visible, pure white background, game-readable readable silhouette at 128px. No text, no border, no frame, no aura, no watermark. ENEMY: GIAO LONG — a river dragon guardian, large 5-heads tall, long sinuous serpentine body coiled once with four short clawed limbs, whiskers like eel tendrils, mane of white foam, deep teal scales fading to a pale blue-white belly, coral-antler horns, cyan glow deep in the throat, one foreclaw raised. Reads as a boss silhouette, heavier and longer than a human.",
+  "size": "auto",
+  "n": 1,
+  "elapsed_s": 19.0,
+  "usage": {
+    "input_tokens": 177,
+    "output_tokens": 8192,
+    "total_tokens": 8369,
+    "input_tokens_details": {
+      "text_tokens": 177,
+      "image_tokens": 0,
+      "cached_tokens": 0
+    },
+    "output_tokens_details": {
+      "text_tokens": 0,
+      "image_tokens": 8192,
+      "reasoning_tokens": 0
+    }
+  },
+  "created": 1794839255,
+  "tool": "vilao_generate_image"
+}

@@ -1,0 +1,10 @@
+{
+  "model": "qsh/gemini-3.1-flash-lite-image",
+  "prompt": "Hand-painted 2D game character concept art, full body, Hades-style bold graphic line art with cel shading. SON TINH, Vietnamese mountain god: tall broad-shouldered warrior, jade and teal armored war-robe with gold trim, horned mountain crown, long black hair tied back, holding a long spear coiled with a teal dragon spirit, bare feet, heroic three-quarter stance. Palette: jade green, teal, moss, warm gold, deep brown skin. Strong readable silhouette, subtle rim light, flat neutral light-grey background, centered, no text.",
+  "size": "1024x1024",
+  "n": 1,
+  "elapsed_s": 17.5,
+  "usage": null,
+  "created": 1794836302,
+  "tool": "vilao_generate_image"
+}

@@ -1,0 +1,65 @@
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = Radeon RX 580 Series (AMD proprietary driver) | uma: 0 | fp16: 0 | bf16: 0 | fp4: 0 | warp size: 64 | shared memory: 32768 | int dot: 0 | matrix cores: none
+load_backend: loaded Vulkan backend from C:\Users\thang\Documents\ComfyUI\_gfx_probe\sdcpp\ggml-vulkan.dll
+load_backend: loaded CPU backend from C:\Users\thang\Documents\ComfyUI\_gfx_probe\sdcpp\ggml-cpu-haswell.dll
+[I] loading model from 'C:/Users/thang/Documents/ComfyUI/models/checkpoints/v1-5-pruned-emaonly-fp16.safetensors' --- diffusion_engine.cpp:685
+[I] load C:/Users/thang/Documents/ComfyUI/models/checkpoints/v1-5-pruned-emaonly-fp16.safetensors using safetensors format --- model_loader.cpp:222
+[I] load C:/Users/thang/Documents/ComfyUI/models/controlnet/control_v11p_sd15_openpose_fp16.safetensors using safetensors format --- model_loader.cpp:222
+[I] Version: SD 1.x  --- diffusion_engine.cpp:975
+[I] auto-fit plan: --- backend_fit.cpp:334
+[I]   devices: --- backend_fit.cpp:335
+[I]     Vulkan0      Radeon RX 580 Series             free   7367 MiB, budget   6855 MiB --- backend_fit.cpp:339
+[I]     RAM          free   4636 MiB, params budget   2588 MiB --- backend_fit.cpp:345
+[I]   compute-device weight cache priority: diffusion > te > vae --- backend_fit.cpp:347
+[I]   components (params: compute device -> RAM -> other GPU -> disk): --- backend_fit.cpp:348
+[I]     DiT          params   1639 MiB, compute reserve  2048 MiB -> compute CPU, params cpu --- backend_fit.cpp:359
+[I]     Conditioner  params    234 MiB, compute reserve  2048 MiB -> compute Vulkan0, params Vulkan0 --- backend_fit.cpp:359
+[I]     VAE          params    159 MiB, compute reserve  1024 MiB -> compute Vulkan0, params Vulkan0 --- backend_fit.cpp:359
+[I] auto-fit: --backend "diffusion=cpu,te=Vulkan0,vae=Vulkan0" --params-backend "diffusion=cpu" --- backend_fit.cpp:488
+[I] Weight type stat:                      f16: 1485  --- diffusion_engine.cpp:1548
+[I] Conditioner weight type stat:          f16: 197   --- diffusion_engine.cpp:1549
+[I] Diffusion model weight type stat:      f16: 686   --- diffusion_engine.cpp:1550
+[I] VAE weight type stat:                  f16: 248   --- diffusion_engine.cpp:1551
+  |##################################################| 1/1 -   0.08MB/s[K
+[I] loading tensors completed, taking 0.02s (read: 0.00s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1427
+[I] using VAE for encoding / decoding --- model_builders.cpp:210
+[I] vae decoder: ch = 128 --- auto_encoder_kl.hpp:529
+[I] flash attention auto: Vulkan0 -> on (probe: normal 12.907 ms, flash 7.166 ms) --- flash_attn.cpp:95
+[I] flash attention auto: CPU -> on (CPU) --- flash_attn.cpp:66
+[I] conv2d direct auto: CPU -> off (no implicit GEMM path) --- conv_direct.cpp:90
+[I] conv3d direct auto: CPU -> off (no implicit GEMM path) --- conv_direct.cpp:90
+[I] conv2d direct auto: Vulkan0 -> on (probe: im2col 1.686 ms, direct 0.753 ms) --- conv_direct.cpp:83
+[I] conv3d direct auto: Vulkan0 -> on (probe: im2col 2.627 ms, direct 1.585 ms) --- conv_direct.cpp:83
+[I] total params memory size = 2724.48MB (VRAM 1084.22MB, RAM 1640.25MB): text_encoders 235.06MB(VRAM), diffusion_model 1640.25MB(RAM), vae 159.68MB(VRAM), controlnet 689.48MB(VRAM), extensions 0.00MB(N/A) --- diffusion_engine.cpp:1438
+[I] running in eps-prediction mode --- diffusion_engine.cpp:1467
+[I] preprocess control[0]: 1024x1024 crop=(0,0,1024,1024) resize=384x384 pad=(0,0) output=384x384 filter=auto(0) antialias=false --- image_preprocess.cpp:304
+[I] generate_image 384x384 --- image.cpp:869
+[I] get_sigmas with discrete scheduler --- denoiser.hpp:1129
+[I] sampling using Euler A method --- request.cpp:477
+[I] vae build cached graph cut plan done (taking 0 ms) --- ggml_graph_cut.cpp:1034
+  |##################################################| 108/108 - 308.82MB/s[K
+[I] loading tensors completed, taking 0.21s (read: 0.02s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.02s) --- model_loader.cpp:1427
+[I] clip build cached graph cut plan done (taking 1 ms) --- ggml_graph_cut.cpp:1034
+  |##################################################| 196/196 -   1.10GB/s[K
+[I] loading tensors completed, taking 0.21s (read: 0.10s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.03s) --- model_loader.cpp:1427
+[I] get_learned_condition completed, taking 0.37s --- image.cpp:580
+[I] generating image: 1/1 - seed 12345 --- image.cpp:920
+[I] control_net build cached graph cut plan done (taking 0 ms) --- ggml_graph_cut.cpp:1034
+  |#################################                 | 223/340 -   1.20GB/s[K  |##################################################| 340/340 -   1.50GB/s[K
+[I] loading tensors completed, taking 0.45s (read: 0.31s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.10s) --- model_loader.cpp:1427
+[I] control_net build cached graph cut plan done (taking 0 ms) --- ggml_graph_cut.cpp:1034
+[I] unet build cached graph cut plan done (taking 5 ms) --- ggml_graph_cut.cpp:1034
+  |#                                                 |   1/686 -   0.00MB/s[K  |##################                                | 240/686 -   1.50GB/s[K  |########################                          | 320/686 -   1.45GB/s[K  |###############################                   | 418/686 -   1.22GB/s[K  |##################################                | 460/686 -   1.19GB/s[K  |######################################            | 510/686 -   1.18GB/s[K  |##############################################    | 628/686 -   1.24GB/s[K  |##################################################| 686/686 -   1.10GB/s[K
+[I] loading tensors completed, taking 1.46s (read: 1.28s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1427
+  |============>                                     | 1/4 -  11.51s/it - ETA 00:34[K  |=========================>                        | 2/4 -   9.17s/it - ETA 00:20[K  |=====================================>            | 3/4 -   9.55s/it - ETA 00:10[K  |==================================================| 4/4 -   9.50s/it[K
+[I] sampling completed, taking 39.74s --- image.cpp:953
+[I] generating 1 latent images completed, taking 39.74s --- image.cpp:967
+[I] decoding 1 latents --- image.cpp:605
+[I] vae build cached graph cut plan done (taking 0 ms) --- ggml_graph_cut.cpp:1034
+  |##################################################| 140/140 - 451.65MB/s[K
+[I] loading tensors completed, taking 0.21s (read: 0.07s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.04s) --- model_loader.cpp:1427
+[I] latent 1 decoded, taking 1.18s --- image.cpp:671
+[I] decode_first_stage completed, taking 1.18s --- image.cpp:675
+[I] generate_image completed in 42.37s --- image.cpp:1140
+[I] save result image 0 to 'C:/Users/thang/AppData/Local/Temp/t42_T2_diffcpu.png' (success) --- main.cpp:495
+[I] 1/1 images saved --- main.cpp:571

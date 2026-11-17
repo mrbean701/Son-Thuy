@@ -1,0 +1,10 @@
+{
+  "model": "vux2/gemini-nano-banana-2.1",
+  "prompt": "Flat 2D game sprite illustration, comic ink line art: bold clean dark outlines, flat cel color fills, single soft shadow tone, no gradients, no texture, pure white background. SON TINH, Vietnamese mountain god, young athletic warrior with black top-knot hair, bare muscular torso, one ornate bronze scale pauldron on his left shoulder, gold forearm bracer, teal silk sash at waist, bronze scale skirt over brown baggy pants, bare feet, holding a long bronze spear diagonally. Front view, full body, centered, feet visible, game-ready silhouette, no text, no border, no aura.",
+  "size": "1024x1024",
+  "n": 1,
+  "elapsed_s": 32.5,
+  "usage": null,
+  "created": 1794836785,
+  "tool": "vilao_generate_image"
+}

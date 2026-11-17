@@ -1,0 +1,10 @@
+{
+  "model": "rk/pln/flux",
+  "prompt": "Flat 2D game sprite illustration, comic ink line art: bold clean dark outlines, flat cel color fills, single soft shadow tone, no gradients, no texture noise. Pure white background. Full body, front view, centered, feet visible, game-ready readable silhouette at 128px. No text, no border, no aura, no watermark. ENEMY: THUY XA - a serpentine water demon serving Thuy Tinh: long segmented serpent body in deep teal-navy scales, cobra-like hooded head with fin frills, glowing cyan eyes, two short clawed forelimbs raised, water droplets beading along its back. Menacing but readable silhouette, one cyan accent glow.",
+  "size": "auto",
+  "n": 1,
+  "elapsed_s": 10.8,
+  "usage": null,
+  "created": 1794838211,
+  "tool": "vilao_generate_image"
+}

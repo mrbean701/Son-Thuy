@@ -1,0 +1,11 @@
+{
+  "model": "vux2/gemini-nano-banana-2.1",
+  "prompt": "Remove the spear and the shoulder strap completely. Keep the exact same character: same face, same hair topknot, same armor (shoulder pauldron, bracers, scale skirt), same teal sash, same baggy trousers, same bare feet, same pose, same colors and same line art style. Both hands empty. Plain light grey background. Full body, no text.",
+  "size": "1024x1536",
+  "edit_from": [
+    "E:\\Project\\Son Thuy\\SonThuy\\Assets\\Sprites\\Char_SonTinh_Front.png"
+  ],
+  "elapsed_s": 38.4,
+  "usage": null,
+  "tool": "vilao_edit_image"
+}

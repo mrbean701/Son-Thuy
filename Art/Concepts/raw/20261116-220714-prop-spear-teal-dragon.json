@@ -1,0 +1,24 @@
+{
+  "model": "skm/gpt-image-2.6-flare",
+  "prompt": "Flat 2D game prop illustration, comic ink line art: bold clean dark outlines, flat cel color fills with ONE soft shadow tone, no gradients, no airbrush. Single weapon, upright vertical, centered, pure white background, readable silhouette at 64px. No text, no border, no frame, no watermark, no hand, no character.\nPROP: SPEAR OF THE TEAL DRAGON — a bronze spear about 2.4 m long: ornate leaf-shaped blade with an engraved dragon-scale pattern and a small teal jade inlay at the socket, wrapped leather grip in the lower third, a teal cloth ribbon tied below the blade, butt end capped with a bronze ring. Warm bronze (#B98A4B) with teal accents (#2F8F86).",
+  "size": "auto",
+  "n": 1,
+  "elapsed_s": 27.8,
+  "usage": {
+    "input_tokens": 159,
+    "output_tokens": 1584,
+    "total_tokens": 1743,
+    "input_tokens_details": {
+      "text_tokens": 159,
+      "image_tokens": 0,
+      "cached_tokens": 0
+    },
+    "output_tokens_details": {
+      "text_tokens": 0,
+      "image_tokens": 1584,
+      "reasoning_tokens": 0
+    }
+  },
+  "created": 1794841632,
+  "tool": "vilao_generate_image"
+}

@@ -1,0 +1,10 @@
+{
+  "model": "qsh/gemini-3.1-flash-lite-image",
+  "prompt": "Hand-painted 2D game character concept art, full body, Hades-style bold graphic line art with cel shading. THUY TINH, Vietnamese sea god: lean towering figure, deep blue and storm-grey scaled armor, flowing water cape, coral and shell crown, trident crackling with lightning-blue energy, cold glowing eyes, wet black hair. Palette: deep navy, cyan, storm grey, silver highlights. Strong readable silhouette, subtle rim light, flat neutral light-grey background, centered, no text.",
+  "size": "1024x1024",
+  "n": 1,
+  "elapsed_s": 12.6,
+  "usage": null,
+  "created": 1794836315,
+  "tool": "vilao_generate_image"
+}

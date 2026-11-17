@@ -1,0 +1,42 @@
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = Radeon RX 580 Series (AMD proprietary driver) | uma: 0 | fp16: 0 | bf16: 0 | fp4: 0 | warp size: 64 | shared memory: 32768 | int dot: 0 | matrix cores: none
+load_backend: loaded Vulkan backend from C:\Users\thang\Documents\ComfyUI\_gfx_probe\sdcpp\ggml-vulkan.dll
+load_backend: loaded CPU backend from C:\Users\thang\Documents\ComfyUI\_gfx_probe\sdcpp\ggml-cpu-haswell.dll
+[I] loading model from 'C:/Users/thang/Documents/ComfyUI/models/checkpoints/v1-5-pruned-emaonly-fp16.safetensors' --- diffusion_engine.cpp:685
+[I] load C:/Users/thang/Documents/ComfyUI/models/checkpoints/v1-5-pruned-emaonly-fp16.safetensors using safetensors format --- model_loader.cpp:222
+[I] Version: SD 1.x  --- diffusion_engine.cpp:975
+[I] auto-fit plan: --- backend_fit.cpp:334
+[I]   devices: --- backend_fit.cpp:335
+[I]     Vulkan0      Radeon RX 580 Series             free   7367 MiB, budget   6855 MiB --- backend_fit.cpp:339
+[I]     RAM          free   3362 MiB, params budget   1314 MiB --- backend_fit.cpp:345
+[I]   compute-device weight cache priority: diffusion > te > vae --- backend_fit.cpp:347
+[I]   components (params: compute device -> RAM -> other GPU -> disk): --- backend_fit.cpp:348
+[I]     DiT          params   1639 MiB, compute reserve  2048 MiB -> compute Vulkan0, params Vulkan0 --- backend_fit.cpp:359
+[I]     Conditioner  params    234 MiB, compute reserve  2048 MiB -> compute Vulkan0, params Vulkan0 --- backend_fit.cpp:359
+[I]     VAE          params    159 MiB, compute reserve  1024 MiB -> compute Vulkan0, params Vulkan0 --- backend_fit.cpp:359
+[I] auto-fit: --backend "diffusion=Vulkan0,te=Vulkan0,vae=Vulkan0" --- backend_fit.cpp:488
+[I] Weight type stat:                      f16: 1145  --- diffusion_engine.cpp:1548
+[I] Conditioner weight type stat:          f16: 197   --- diffusion_engine.cpp:1549
+[I] Diffusion model weight type stat:      f16: 686   --- diffusion_engine.cpp:1550
+[I] VAE weight type stat:                  f16: 248   --- diffusion_engine.cpp:1551
+  |##################################################| 1/1 -   0.08MB/s[K
+[I] loading tensors completed, taking 0.02s (read: 0.00s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1427
+[I] using VAE for encoding / decoding --- model_builders.cpp:210
+[I] vae decoder: ch = 128 --- auto_encoder_kl.hpp:529
+[I] flash attention auto: Vulkan0 -> on (probe: normal 13.272 ms, flash 6.646 ms) --- flash_attn.cpp:95
+[I] conv2d direct auto: Vulkan0 -> on (probe: im2col 1.651 ms, direct 0.772 ms) --- conv_direct.cpp:83
+[I] conv3d direct auto: Vulkan0 -> on (probe: im2col 2.709 ms, direct 1.800 ms) --- conv_direct.cpp:83
+[I] total params memory size = 2035.00MB (VRAM 2035.00MB, RAM 0.00MB): text_encoders 235.06MB(VRAM), diffusion_model 1640.25MB(VRAM), vae 159.68MB(VRAM), controlnet 0.00MB(N/A), extensions 0.00MB(N/A) --- diffusion_engine.cpp:1438
+[I] running in eps-prediction mode --- diffusion_engine.cpp:1467
+[I] generate_image 512x512 --- image.cpp:869
+[I] get_sigmas with discrete scheduler --- denoiser.hpp:1129
+[I] sampling using Euler A method --- request.cpp:477
+[I] clip build cached graph cut plan done (taking 1 ms) --- ggml_graph_cut.cpp:1034
+  |##################################################| 196/196 - 790.30MB/s[K
+[I] loading tensors completed, taking 0.30s (read: 0.17s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.03s) --- model_loader.cpp:1427
+[I] get_learned_condition completed, taking 0.50s --- image.cpp:580
+[I] generating image: 1/1 - seed 12345 --- image.cpp:920
+[I] unet build cached graph cut plan done (taking 4 ms) --- ggml_graph_cut.cpp:1034
+  |#################                                 | 227/686 -   1.31GB/s[K  |########################                          | 322/686 -   1.55GB/s[K  |##################################                | 460/686 -   1.62GB/s[K  |########################################          | 546/686 -   1.73GB/s[K  |##################################################| 686/686 -   1.58GB/s[K
+[I] loading tensors completed, taking 1.02s (read: 0.64s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.22s) --- model_loader.cpp:1427
+  |==>                                               |  1/20 -   9.02s/it - ETA 02:51[K  |=====>                                            |  2/20 -   7.99s/it - ETA 02:33[K  |=======>                                          |  3/20 -   8.01s/it - ETA 02:21[K  |==========>                                       |  4/20 -   8.00s/it - ETA 02:12[K  |============>                                     |  5/20 -   8.01s/it - ETA 02:03[K  |===============>                                  |  6/20 -   7.98s/it - ETA 01:54[K  |=================>                                |  7/20 -   8.01s/it - ETA 01:45[K  |====================>                             |  8/20 -   8.01s/it - ETA 01:37[K  |======================>                           |  9/20 -   8.00s/it - ETA 01:29[K  |=========================>                        | 10/20 -   8.00s/it - ETA 01:21[K  |===========================>                      | 11/20 -   8.01s/it - ETA 01:12[K  |==============================>                   | 12/20 -   8.01s/it - ETA 01:04[K  |================================>                 | 13/20 -   8.00s/it - ETA 00:56[K  |===================================>              | 14/20 -   7.98s/it - ETA 00:48[K

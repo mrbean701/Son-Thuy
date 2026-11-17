@@ -1,0 +1,24 @@
+{
+  "model": "skm/gpt-image-2.6-flare",
+  "prompt": "Flat 2D game HUD icon sheet, comic ink line art: bold clean dark outlines, flat cel color fills with ONE soft shadow tone, no gradients, pure white background. Exactly THREE icons in one horizontal row, evenly spaced, same size, each a single symbolic object inside its own ornate circular bronze frame with a teal enamel border. Readable at 32px. No text, no numbers, no labels, no watermark.\nICON 1: MOUNTAIN'S ENDURANCE — a jade-green mountain peak carved as a small stone shield.\nICON 2: RIVER'S WRATH — a stylised teal water wave curling around a short bronze trident.\nICON 3: ANCESTRAL FLAME — a compact amber flame rising from a bronze bowl.\nPalette: bronze #B98A4B, teal #2F8F86, jade #6FA98F, amber #E0A03C.",
+  "size": "auto",
+  "n": 1,
+  "elapsed_s": 25.5,
+  "usage": {
+    "input_tokens": 188,
+    "output_tokens": 1609,
+    "total_tokens": 1797,
+    "input_tokens_details": {
+      "text_tokens": 188,
+      "image_tokens": 0,
+      "cached_tokens": 0
+    },
+    "output_tokens_details": {
+      "text_tokens": 0,
+      "image_tokens": 1609,
+      "reasoning_tokens": 0
+    }
+  },
+  "created": 1794841682,
+  "tool": "vilao_generate_image"
+}

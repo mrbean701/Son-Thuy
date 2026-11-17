@@ -1,0 +1,24 @@
+{
+  "model": "skm/gpt-image-2.6-flare",
+  "prompt": "Flat 2D game sprite illustration, comic ink line art: bold clean dark outlines, flat cel color fills with ONE soft shadow tone only, no gradients, no airbrush, no texture noise. Full body, centered, feet/paws visible, pure white background, game-readable readable silhouette at 128px. No text, no border, no frame, no aura, no watermark. ENEMY: THUY BINH — a drowned soldier of Thuy Tinh's host, humanoid 7-heads tall, standing at ease in a wide fighting stance. Coral-and-barnacle plate armour in deep teal (#0E3B4A) with pale shell trim (#C9D6D8), helmet shaped like a fish skull with two glassy eyes, tattered kelp tabard, webbed hands, one barbed trident in the right hand planted on the ground. Water drips from every joint, a single glowing cyan (#3FE0E0) slit light in the helmet. Cold, menacing, heavy silhouette distinct from land warriors.",
+  "size": "auto",
+  "n": 1,
+  "elapsed_s": 33.1,
+  "usage": {
+    "input_tokens": 217,
+    "output_tokens": 1607,
+    "total_tokens": 1824,
+    "input_tokens_details": {
+      "text_tokens": 217,
+      "image_tokens": 0,
+      "cached_tokens": 0
+    },
+    "output_tokens_details": {
+      "text_tokens": 0,
+      "image_tokens": 1607,
+      "reasoning_tokens": 0
+    }
+  },
+  "created": 1794839233,
+  "tool": "vilao_generate_image"
+}

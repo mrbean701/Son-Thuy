@@ -1,0 +1,11 @@
+{
+  "model": "vux2/gemini-nano-banana-2.1",
+  "prompt": "Redraw the attached character EXACTLY as shown, as a clean 2D game sprite: identical face, hair, armour, cloth drape, colors and spear, identical pose and body angle. Keep flat cel fills, crisp dark ink outlines, one soft shadow tone. REMOVE the glowing dragon aura, remove all scenery, pure white background, centered full body with feet visible, no text, no border, no watermark, 1:1 square.",
+  "size": "1024x1024",
+  "edit_from": [
+    "E:\\Project\\Son Thuy\\Art\\Concepts\\ref\\poses\\back.png"
+  ],
+  "elapsed_s": 49.7,
+  "usage": null,
+  "tool": "vilao_edit_image"
+}

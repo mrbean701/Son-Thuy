@@ -1,0 +1,11 @@
+{
+  "model": "vux2/gemini-nano-banana-2.1",
+  "prompt": "Use the attached character turnaround as the exact character reference: keep identical face, hair, build, armor piece placement, colors and spear. Redraw ONLY the requested view as a clean 2D game sprite: flat cel colors, crisp dark ink outlines, single soft shadow tone, no gradients, no texture noise, no aura, no dragon, pure white background, full body, centered, feet visible, no text, no border. SIDE PROFILE VIEW: the character facing to the right, viewed from his right side, profile silhouette, one shoulder toward camera, spear held in the forward hand, feet in profile.",
+  "size": "1024x1024",
+  "edit_from": [
+    "E:\\Project\\Son Thuy\\Art\\Concepts\\ref\\ref-sontinh-turnaround.png"
+  ],
+  "elapsed_s": 62.8,
+  "usage": null,
+  "tool": "vilao_edit_image"
+}

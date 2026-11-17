@@ -1,0 +1,10 @@
+{
+  "model": "vux2/gemini-nano-banana-2.1",
+  "prompt": "2.5D side-view game environment concept, Hades-style flat comic ink line art: bold clean outlines, flat cel color fills with a few soft shadow layers, no photorealistic gradients. INTERIOR OF A FLOODED THRONE HALL of Thuy Tinh: coral and shell columns, translucent jellyfish lanterns glowing cyan, barnacle-encrusted arches, dark teal water pool covering the floor with subtle reflections, kelp curtains, sunken stone statues of sea beasts, drifting bubbles, one shell throne at the far end. Cold palette (#0E3B4A #3FE0E0 #C9D6D8 #081B24). No characters, no UI, no text, no watermark. Wide horizontal composition, camera slightly above eye level, reflective floor clear in the lower third for gameplay.",
+  "size": "1792x1024",
+  "n": 1,
+  "elapsed_s": 32.3,
+  "usage": null,
+  "created": 1794840197,
+  "tool": "vilao_generate_image"
+}

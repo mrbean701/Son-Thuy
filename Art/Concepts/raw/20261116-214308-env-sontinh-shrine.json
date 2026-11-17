@@ -1,0 +1,10 @@
+{
+  "model": "vux2/gemini-nano-banana-2.1",
+  "prompt": "2.5D side-view game environment concept, Hades-style flat comic ink line art: bold clean outlines, flat cel color fills with a few soft shadow layers, no photorealistic gradients. INTERIOR OF A MOUNTAIN SHRINE of Son Tinh: carved stone pillars with mountain and cloud reliefs, bronze braziers with warm amber fire, hanging teal cloth banners, heavy wooden beams, rough rock walls, a stone altar with offerings, scattered straw mats, one wide archway to a cloudy valley. Warm amber and jade palette (#C98B62 #B98A4B #2F8F86 #6B5A48). No characters, no UI, no text, no watermark. Wide horizontal composition, camera slightly above eye level, floor clear in the lower third for gameplay.",
+  "size": "1792x1024",
+  "n": 1,
+  "elapsed_s": 29.4,
+  "usage": null,
+  "created": 1794840159,
+  "tool": "vilao_generate_image"
+}

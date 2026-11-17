@@ -1,0 +1,17 @@
+{
+    "name": "SonThuy.Actors",
+    "rootNamespace": "",
+    "references": [
+        "SonThuy.Player",
+        "SonThuy.Combat"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
