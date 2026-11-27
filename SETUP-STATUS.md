@@ -2,6 +2,11 @@
 
 Cập nhật: 2026-11-15
 
+> **⚠️ FILE NÀY ĐÃ LỖI THỜI.** Nguồn sự thật về môi trường bây giờ là `AGENTS.md` §"Trạng thái môi trường" + `docs/HANDOFF.md`.
+> Thực tế 2026-11-27: Unity **đã cài** ở `D:\App\Unity\6000.6.9f1` (6000.6.9f1, license Personal), project `SonThuy/` đã có MCP for Unity
+> (**vendor** trong `SonThuy/Packages/com.coplaydev.unity-mcp`), Git LFS đã bật, bridge ở `127.0.0.1:6400` khi mở Editor.
+> Giữ file này chỉ để tra lại đường đi và backup cũ.
+
 ## Đã cài
 
 | Hạng mục | Nguồn | Vị trí | Trạng thái |
@@ -22,10 +27,10 @@ Backup patch: `C:\Users\thang\.dsh\profiles\desktop\cordis.patch.yml.bak-before-
 ## Hạn chế đã biết
 
 1. **Model không tự thấy danh sách skill** trong session (skill catalog không được phát). Skill vẫn load được nếu gọi đúng tên. Nếu cần tự động gợi ý, thử đổi cách dispatch tool trong Settings → Agent loop.
-2. **Chưa có Unity Editor**: `mcp__unity__*` sẽ báo lỗi cho tới khi cài Unity 6 LTS + mở project có package MCP for Unity.
-3. Chưa tạo project Unity, chưa bật Git LFS.
+2. ~~**Chưa có Unity Editor**~~ → **ĐÃ XONG**: Editor `D:\App\Unity\6000.6.9f1`, 49 tool `mcp__unity__*` chạy được (đã kiểm 2026-11-27: đọc scene, đọc console, tạo/xoá GameObject).
+3. ~~Chưa tạo project Unity, chưa bật Git LFS~~ → **ĐÃ XONG**: project `SonThuy/` (URP 2D); LFS hiệu lực, `git lfs ls-files` = 165 file.
 
-## Đang chờ: cài Unity (cần quyền admin)
+## ~~Đang chờ: cài Unity (cần quyền admin)~~ — đã xong, giữ lại để tra lỗi cũ
 
 - Đã tải xong: `C:\Users\thang\Downloads\UnityHubSetup-x64.exe` (184 MB)
 - Đã tải xong: `C:\Users\thang\Downloads\UnitySetup64-6000.0.64f1.exe` (3.8 GB)

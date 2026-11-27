@@ -1,6 +1,13 @@
 # Bàn giao dự án Sơn Thủy — trạng thái & việc tiếp theo
 
-Cập nhật: 2026-11-17. Dùng file này làm điểm khởi đầu cho session mới.
+Cập nhật: 2026-11-17 (Discovery) · **bổ sung 2026-11-27 (đợt S0 — vá nền repo)**. Dùng file này làm điểm khởi đầu cho session mới.
+
+> **2026-11-27 — S0 xong: Phase 0 đạt cả 6 điều kiện nghiệm thu.**
+> Toàn repo đã commit + push (`main` và `unity` cùng `bb8f488`; `main` là default trên GitHub). MCP for Unity đã **vendor**
+> trong `SonThuy/Packages/com.coplaydev.unity-mcp` nên clone máy khác mở được (đóng R-02/Q-03). LFS hiệu lực (165 file).
+> Thêm `README.md` + `LICENSE`. Test đo lại trên Unity 6000.6.9f1: **110 EditMode + 47 PlayMode, 0 fail**.
+> Master document v1.1 vào repo ở `docs/MASTER-v1.1.md` (đọc khối ERRATA trước). Quyết định mới: **D-019** (pipeline art 4 bước).
+> Cái còn chặn bước sang Phase 1 **không phải hạ tầng** mà là 2 quyết định của user: duyệt GDD v0.1 (R-10) và chốt **người vẽ bước C** (Q-01 §8 DIRECTIONS).
 
 > **DỪNG TOÀN BỘ 2026-11-17 (yêu cầu của user) — phiên này là Discovery, không phải sản xuất.**
 > Mục đích của phiên: nghiên cứu, chốt quyết định, viết tài liệu để người khác xây game. Việc build đã bị dừng.
@@ -8,8 +15,8 @@ Cập nhật: 2026-11-17. Dùng file này làm điểm khởi đầu cho session
 >
 > Bản build ở `C:/Users/thang/AppData/Local/Temp/sonthuy-play/SonThuy.exe` là **prototype kỹ thuật (capsule + hộp màu, 0 sprite)**,
 > không đại diện cho game và đã bị user bác. Đừng đánh giá dự án qua nó, đừng nâng cấp nó thành sản phẩm; nó chỉ để chạy test và kiểm cơ chế.
-> Trạng thái kỹ thuật: **107 test EditMode + 47 PlayMode** (con số trước thay đổi sàn 26 m — xem mục 7 của brief, phần này CHƯA kiểm lại).
-> Repo **vẫn chưa commit** ngoài `45ea537` (R-01 vẫn treo — rủi ro lớn nhất).
+> Trạng thái kỹ thuật (đo lại 2026-11-27, Unity 6000.6.9f1 batchmode): **110 EditMode + 47 PlayMode, 0 fail** — `logs/test-editmode.xml`, `logs/test-playmode.xml`.
+> Repo: **R-01 ĐÃ ĐÓNG 2026-11-27** — toàn bộ đã commit và push, `main` + `unity` cùng một commit.
 
 ---
 
