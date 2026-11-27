@@ -4,6 +4,8 @@
 [Oo]bj/
 [Bb]uild/
 [Bb]uilds/
+# Ngoại lệ: source thật của package MCP for Unity nằm trong thư mục tên "Build"
+!SonThuy/Packages/com.coplaydev.unity-mcp/Editor/Tools/Build/
 [Ll]ogs/
 [Uu]ser[Ss]ettings/
 [Mm]emoryCaptures/
