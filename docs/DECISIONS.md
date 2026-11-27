@@ -383,6 +383,29 @@ Vẽ **340 px** = đúng **gấp đôi** độ phân giải hiển thị 1080p �
 - Sửa bố cục HUD chỉ chạm `PlayerHud.cs`; **không phải mở lại scene**, không sinh prefab.
 - Đổi về Overlay sẽ làm **ảnh nghiệm thu trắng HUD** — nếu ai đó đổi, phải chụp lại before/after.
 
+## D-019 — Pipeline art: AI ra ý tưởng → artist hoàn thiện → agent dựng asset · CHỐT 2026-11-27
+
+**Quyết định:** (user, phiên 2026-11-27) art đi qua **4 bước cố định**:
+
+1. **Model sinh ảnh** tạo *idea art* (nhiều phương án, rẻ, không cần đúng canon).
+2. **Artist** hoàn thiện / chỉnh sửa phương án được chọn cho đúng canon và đúng cảm giác Hades.
+3. **Agent điều khiển Unity/Blender** dựng asset từ art đã duyệt (sprite frame, rig, mesh, prefab, import).
+4. **Thiếu chi tiết → trả lại artist** (quay về bước 2), không để agent tự "sáng tác" thêm.
+
+**Lý do:** AI mạnh ở khâu *khám phá phương án* và *thao tác cơ học trên asset*; artist giữ phần *thẩm mỹ và canon*.
+Đây cũng là cách duy nhất giữ được yêu cầu "Hades style vẽ tay" trong khi vẫn dùng được model sinh ảnh.
+
+**Ranh giới với D-016 (vẫn hiệu lực):**
+- Bước 1 **không** tạo sprite gameplay cuối. Bước 3 **không** "vẽ" — chỉ dựng/ghép/rig/import từ art đã duyệt.
+- Muốn AI sinh thẳng sprite cuối cùng vẫn phải mở lại **D-016** bằng bằng chứng canon ≥ 10/10 (hiện 0/8 pauldron đúng vai).
+
+**Hệ quả:**
+- `Art/Concepts/raw/` + sidecar `.json` là **đầu vào hợp lệ** của bước 1 — không phải rác.
+- Bước 2 cần người thật ⇒ vẫn phụ thuộc câu hỏi mở "ai vẽ" (`docs/NEXT-SESSION-BRIEF.md` §6 Q1). Chưa trả lời được thì **pilot 136 frame** (1 diễn viên × 8 hướng × 17 frame, D-007) là cổng bắt buộc trước khi cam kết 816 frame.
+- Bước 3 dùng MCP Unity (49 tool, bridge `127.0.0.1:6400`) và Blender bridge (port 9876). Mọi asset vào **staging** rồi mới lên production (MASTER §9.1).
+- Mỗi asset phải có provenance: model, prompt, seed, ngày, người sửa (MASTER §9.5 `asset_manifest.json`). Ảnh không có provenance không lên production.
+- Không dùng bước 3 để sinh hàng loạt rồi bỏ bước 2: đó là đường quay lại D-016 đã bị bác.
+
 ---
 
 ## Còn mở

@@ -5,6 +5,7 @@ Tài liệu gốc: `Son_Thuy_Final/Son_Thuy_Tong_Hop.md` (nguồn sự thật du
 **Trạng thái dự án + việc tiếp theo: `docs/HANDOFF.md` — đọc file này trước khi bắt đầu.**
 **Hiện trạng + risk register + backlog: `docs/PROJECT-BRIEF.md`. Quyết định đã chốt: `docs/DECISIONS.md`.**
 **Bàn giao phiên Discovery 2026-11-17: `docs/NEXT-SESSION-BRIEF.md` — đọc trước khi tin bất kỳ con số nào về repo.**
+**Định hướng dài hạn: `docs/MASTER-v1.1.md` — đọc khối ERRATA ở đầu file trước; nó ghi rõ chỗ nào của tài liệu gốc đã lỗi thời so với repo.**
 
 **Trạng thái: Phase 0 / Discovery.** Chưa có sản phẩm. `SonThuy/Assets/Scenes/Arena_03.unity` + build trong `%TEMP%` là
 **harness kỹ thuật** (capsule, hộp màu, 0 sprite) — không phải game, không nâng cấp thành sản phẩm.

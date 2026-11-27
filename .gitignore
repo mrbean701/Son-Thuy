@@ -43,3 +43,6 @@ crashlytics-build.properties
 # Agent harness / scratch (runtime state, không phải source)
 .agent-teams/
 .tmp-tpl/
+
+# Bundle tài liệu sinh ra (zip) — không commit
+dist/

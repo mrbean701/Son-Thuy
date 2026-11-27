@@ -106,10 +106,10 @@ Mức độ: **C** = chặn tiến độ / mất dữ liệu · **T** = tốn c�
 
 | ID | Rủi ro | Mức | Bằng chứng | Xử lý |
 |---|---|---|---|---|
-| R-01 | **Không có version control: chưa có commit nào ngoài `45ea537`.** Mọi thứ sau commit `45ea537` chưa được bảo vệ; `git clean -xdff` xoá sạch project Unity, toàn bộ `Art/3D`, `docs/`. | **C** | `git status --porcelain` → mọi file còn untracked (số hiện thời xem `git status`) | Commit baseline. Vi phạm roadmap §16 điều 1 ("có version control"). **Đang chờ user quyết.** |
-| R-02 | **Project phụ thuộc đường dẫn tuyệt đối ngoài repo** — clone ở máy khác là không mở được. | **C** | `SonThuy/Packages/manifest.json:3` → `"com.coplaydev.unity-mcp": "file:C:/Users/thang/.dsh/runtimes/unity-mcp/MCPForUnity"` | Vendor package vào `Packages/MCPForUnity` (hoặc pin git URL), rồi mới commit. |
+| R-01 | ~~**Không có version control**~~ | — | ✅ **ĐÓNG 2026-11-27:** toàn repo đã commit và push cả hai nhánh `main` + `unity` (xem `git log -1 --format=%h`). | ✅ Không cần xử lý; định kỳ commit |
+| R-02 | ~~**Project phụ thuộc đường dẫn tuyệt đối ngoài repo**~~ | — | ✅ **ĐÓNG 2026-11-27:** package đã vendor vào `SonThuy/Packages/com.coplaydev.unity-mcp` (761 file); `manifest.json` không còn entry `file:` tuyệt đối nào. | ✅ Không cần xử lý; nâng version MCP thì copy lại vào `Packages/` |
 | R-03 | **Bản vá race MCP mất khi DSH cập nhật** → lỗi `unknown tool` quay lại khi gọi nhiều tool `mcp__unity__*` cùng lúc. | **C** | `docs/unity/RACE-FIX.md`; patch hiện còn (1 hit grep) | Sau mỗi lần update DSH: `grep -c "live.when === void 0" app.asar`; nếu 0 → rollback từ `app.asar.bak-racefix` hoặc vá lại. |
-| R-04 | **LFS chưa có hiệu lực, thiếu pattern.** `.gitattributes` chưa track; không có `*.glb`, `*.jpg`. Commit trước khi sửa là đưa binary vào object store vĩnh viễn. | **C** | `.gitattributes` untracked; `git lfs ls-files` rỗng | Sửa `.gitattributes` → commit riêng → rồi mới commit `Assets/` + `Art/`. |
+| R-04 | ~~**LFS chưa có hiệu lực, thiếu pattern**~~ | — | ✅ **ĐÓNG 2026-11-27:** `.gitattributes` đã track, có `*.glb`, `.jpg`, `.jpeg`, `.webp`; `git lfs ls-files` = 165 file. | ✅ Không cần xử lý |
 | R-05 | **Tên file đánh lừa: tên là kiến trúc, nội dung là art bible nhân vật.** 10 file là turnaround · poster phe · bảng đầu · bộ vũ khí, nhưng tên ghi mặt tiền / sảnh đón tiếp / bếp ăn / phòng ngủ / bản vẽ. Ai tin tên file sẽ kết luận sai — **brief này từng kết luận sai đúng như vậy và đã sửa.** | **T** | đã mở cả 10 ảnh; bảng ở `docs/art/REFERENCE-MANIFEST.md` §1; `08_Phong_Ngu_Master.webp` khớp 6/6 vũ khí `Tong_Hop.md` §4 | ✅ Đã đóng bằng `docs/art/REFERENCE-MANIFEST.md` (P0-3). Quy tắc: tra bảng, không suy từ tên. |
 | R-06 | **Drift giữa canon và implementation.** Canon ghi 3/4 nhưng scene dựng side-scroller; pauldron canon vai trái nhưng sprite V1 vẽ vai phải. | **T** | `docs/DECISIONS.md` D-001/D-003; `docs/HANDOFF.md` §4 | Đã lập `docs/DECISIONS.md`; quy tắc mới: mọi scene/asset phải trỏ được về một D-ID. |
 | R-07 | **`bash` tool hỏng trên máy này** (WSL `execvpe(/bin/bash) failed`), kể cả `run_in_background`. | **T** | tái hiện 2026-11-17: `exitCode 1`, stderr `execvpe(/bin/bash) failed` | Dùng `win_bash`. Đã ghi HANDOFF §5. |
@@ -117,7 +117,7 @@ Mức độ: **C** = chặn tiến độ / mất dữ liệu · **T** = tốn c�
 | R-09 | **URP 2D Renderer bỏ qua đèn 3D** → screenshot 3D sai/đen. | **T** | HANDOFF §5; ART-PIPELINE bước 5 | Gán tạm `Assets/Settings/Preview3D_URP.asset`, chụp xong trả lại `UniversalRP.asset`. |
 | R-10 | **Chưa có Art Bible, và GDD v0.1 chưa được người duyệt** — `docs/GDD-v0.1.md` (609 dòng) là **bản nháp do agent viết**, chưa qua user; Art Bible (style lock + bảng hướng + palette) vẫn chưa tồn tại. Roadmap §10 đòi các artifact này để nghiệm thu Phase 0. | **T** | `docs/GDD-v0.1.md` có (P0-5 ✅); `docs/art/` chỉ có CANON + MANIFEST + ART-PIPELINE, **không có Art Bible**; GDD §8 còn 12 dòng "giả định" chờ user chốt | User duyệt GDD v0.1 (hoặc chỉ chỗ sửa) rồi chốt §8; Art Bible gộp từ CANON + STYLE-LOCK + REFERENCE-MANIFEST. |
 | R-11 | ~~**Không có test tự động, không có build.**~~ **ĐÃ ĐÓNG 2026-11-17 (P1)**: 22 test EditMode + 6 PlayMode xanh (nay **107 + 42**, tính đến t47), `BuildScript.BuildWindows` build Windows thành công. | — | `SonThuy/Assets/Tests/` (asmdef EditMode + PlayMode), `Assets/Editor/BuildScript.cs`; số test là **ảnh chụp 2026-11-17** | ✅ Không cần xử lý; mở lại nếu test đỏ hoặc build hỏng |
-| R-12 | **Rác lọt vào commit**: `.agent-teams/`, `.tmp-tpl/` không nằm trong `.gitignore`. | **Th** | `git status` liệt kê cả 2 ở dạng `??` | Thêm vào `.gitignore` cùng lúc sửa `.gitattributes`. |
+| R-12 | ~~**Rác lọt vào commit**~~ | — | ✅ **ĐÓNG 2026-11-27:** `.agent-teams/`, `.tmp-tpl/`, `dist/` đã nằm trong `.gitignore`. | ✅ Không cần xử lý |
 | R-13 | **8 hướng: ĐÃ CÓ lời giải một phần — cái còn thiếu là NÉT VẼ, không còn là hướng.** Trước 2026-11-17 pipeline không ra nổi 8 hướng (model edit sai ±20–30°, mất pauldron ở góc side, đổi tay cầm giáo). Nay **8/8 hướng đã render từ mesh** (B1, xoay 8 góc, pitch 30° — D-006) kèm **skeleton COCO-18 cùng camera**. Spec kỹ thuật đã đủ (**D-006** pitch 30°, **D-007** H = 340 px / PPU 154,5 / 17 frame/hướng). Phần còn thiếu **duy nhất**: **bước C (vẽ tay ra sprite production)** đang **hoãn, chưa có người đảm nhận**. **Cập nhật 2026-11-17:** ControlNet openpose **chạy được** (`--backend diffusion=cpu`, 196–233 s/ảnh) nhưng **không giữ canon** — pauldron **0/8**, phía giáo **3/8**, hướng mặt **4/8**, mất cel-shading ⇒ user **DỪNG đường AI** (**D-016**); kết luận không đổi: cái thiếu vẫn là **nét vẽ**. | **T** | `Art/Concepts/ref/8dir/` (19 PNG) + `Art/Concepts/ref/8dir/v2_spear/` (19 file + `aligned/` 16); `Art/Concepts/ref/8dir/cn/` (**8 ảnh nháp AI — KHÔNG canon**, D-016); `docs/art/DIRECTIONS.md` **§0.5.1**; `docs/DECISIONS.md` **D-016** | Chốt **người vẽ bước C** (Q1 §8 DIRECTIONS) — **quyết định còn lại duy nhất**; spec kỹ thuật đã đóng: **340 px / PPU 154,5 / 17 frame/hướng** (D-007). |
 
 ---
@@ -177,13 +177,13 @@ Boss prototype · art production (sprite 3/4) · audio · build Windows kiểm t
 Phase 0 chỉ được coi là xong khi:
 
 1. ✅ Có baseline mở/compile được — **đã có** (0 error, 0 warning, exit 0).
-2. ❌ Project nằm dưới version control — **chưa** (R-01).
+2. ✅ Project nằm dưới version control — **đã có** (R-01 đóng 2026-11-27: nhánh `main` + `unity` trên GitHub).
 3. ✅ Có danh sách hiện trạng: chức năng thật / placeholder / TODO / lỗi — **brief này đáp ứng** (§2 + §4).
 4. ✅ Có risk register + backlog — **brief này đáp ứng** (§4 R-01..R-13, §5 P0–P4).
-5. ❌ Clone được ở môi trường sạch — **chưa** (R-02).
+5. ✅ Clone được ở môi trường sạch — **đã có** (R-02 đóng: package MCP vendor trong repo, `manifest.json` không còn đường dẫn tuyệt đối).
 6. ✅ Không viết lại project trước khi biết phần nào cần giữ — **giữ nguyên**, mọi thay đổi có D-ID.
 
-**Còn đúng 2 điều kiện chưa đạt** — mục 2 (**version control**, R-01) và mục 5 (**clone được ở máy sạch**, R-02); cả hai thuộc nhóm P0 ở §5. Mục 3 và 4 đã đạt bằng chính brief này (§2 + §4 + §5).
+**Cả 6 điều kiện đã đạt (2026-11-27).** Mục 2 và mục 5 vừa đóng bằng đợt vá S0: commit baseline toàn repo, vendor MCP for Unity, LFS hiệu lực, thêm README + LICENSE. Phase 0 **xong về hạ tầng**; cái còn thiếu để bước sang Phase 1 là **quyết định thiết kế**, không phải hạ tầng: R-10 (duyệt GDD v0.1) và Q-01 §8 DIRECTIONS (chốt người vẽ bước C).
 
 ---
 
@@ -193,6 +193,6 @@ Phase 0 chỉ được coi là xong khi:
 |---|---|---|
 | ~~Q-01~~ | ✅ Đã chốt: **8 hướng** (D-004) | — |
 | ~~Q-02~~ | ✅ Đã chốt: **flat cel, 1 lớp shadow** (D-005) | — |
-| Q-03 | Có chấp nhận `MCPForUnity` là dependency ngoài repo không? | R-02, tính portability của project |
+| ~~Q-03~~ | ✅ Đã chốt: **`MCPForUnity` đã vendor vào `SonThuy/Packages/com.coplaydev.unity-mcp`** — không còn dependency ngoài repo (đóng R-02) | — |
 
 Đã chốt: D-001 (camera 3/4) · D-002 (2D gameplay + 3D hero shot) · D-003 (pauldron vai trái) · **D-004 (8 hướng sprite)** · **D-005 (flat cel, 1 lớp shadow)** · **D-006 (góc chụp ref 30°)** · **D-007 (340 px · PPU 154,5 · 17 frame/hướng)** · **D-008 (camera game phẳng, pitch 0)** · **D-009 (CharacterController)** · **D-010 (va chạm 0,35 m ở chân)** — xem `docs/DECISIONS.md`.
