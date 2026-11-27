@@ -51,6 +51,30 @@ Thứ tự merge catalog: local override > `config.connectors` > remote registry
 
 ## 6. Còn thiếu
 
-- **Higgsfield**: chờ uỷ quyền OAuth (browser) → xem mục 4.
-- **Blender bridge**: không phải MCP riêng, nó là action `blender_bridge` trong `mcp__unity__*` (Unity nói chuyện với addon Blender ở cổng 9876). Cần Blender đang mở + addon BlenderMCP; máy đã có Blender 5.3 tại `D:/App/Blender/blender.exe`.
+- **Higgsfield**: chờ uỷ quyền OAuth. Gọi `mcp_connector_connect` từ tool **không dùng được**: bị trần 180 s của tool call, đo 2 lần đều `ToolCallError: tool call timed out after 180000ms` và không lưu connection nào. Phải bấm Connect trong panel connector của app DSH (luồng UI không có trần đó) rồi đăng nhập Higgsfield.
 - **ComfyUI MCP**: hoãn theo D-016 (ControlNet 196-233 s/ảnh, canon pauldron 0/8).
+
+## 7. Blender bridge — ĐÃ KIỂM CHỨNG 2026-11-27
+
+Không phải connector MCP riêng: nó là action `blender_bridge` bên trong `mcp__unity__*`. Unity làm proxy sang addon Blender ở `127.0.0.1:9876`, nên điều kiện là **cả hai** app cùng mở.
+
+Bật phía Blender (một lệnh, đã chạy thật):
+```
+"D:/App/Blender/blender.exe" --python "C:/Users/thang/.dsh/runtimes/blender-mcp/start_bridge.py"
+```
+Script này enable addon module `addon`, bật `blendermcp_auto_start_server` rồi gọi `bpy.ops.blendermcp.start_server()`. Log phải ra đúng 4 dòng: `BlenderMCP addon registered` → `ADDON_ENABLED` → `Server thread started` → `BlenderMCP server started on localhost:9876`.
+
+Bật phía Unity: mở Editor với `-projectpath SonThuy`; bridge MCP tự lên ở `127.0.0.1:6400` (đo được 40-100 s sau khi mở).
+
+Kết quả đo `mcp__unity__blender_bridge({action:"status"})`:
+```json
+{"success":true,"message":"Blender reachable. Scene 'Scene' with 3 objects.","data":{"blender_reachable":true,"blender_installed":false,"endpoint":"127.0.0.1:9876","error":null,"scene_name":"Scene","object_count":3,"fork_configured":true,"fork_path":"C:/Users/thang/.dsh/runtimes/blender-mcp","fork_addon_found":true,"installed_addon_path":"C:/Users/thang/AppData/Roaming/Blender Foundation/Blender/5.3/scripts/addons/addon.py","installed_addon_found":true,"addon_in_sync":true}}
+```
+`scene_info`: Cube MESH · Light LIGHT · Camera CAMERA — 3 object, 2 material. `screenshot`: PNG 1000x564, phương thức `offscreen`, ghi vào `SonThuy/Library/BlenderBridge/` (bản copy ở `logs/blender-bridge/`).
+
+Ba điều phải biết:
+1. `screenshot` **từ chối** `output_folder` ngoài `Assets/` — `"'output_folder' must resolve under the project's Assets folder."` Muốn ảnh đi chỗ khác thì copy sau.
+2. `check_updates`: checkout local `b6a2ce3` (2026-11-15), **behind 9 commit**, `local_ahead 0`, `uncommitted_changes 6`, addon **khớp** checkout (`addon_in_sync: true`, md5 `e0563caf169f29de32261c02bcfa0bf6`). **Chưa** chạy `sync_addon` — nó ghi đè addon đang cài và phải restart Blender, để dành cho một quyết định riêng.
+3. `blender_installed: false` là bình thường: tool dùng checkout fork chứ không dò bản Blender trong PATH; điều kiện chạy là `blender_reachable: true`.
+
+Bài học vận hành: app GUI dài hạn phải mở bằng background job **của session captain**. Job của subagent chết theo subagent — Unity mở từ child đã biến mất sau khi child kết thúc. Sau khi một child xong, kiểm lại: `tasklist | grep -iE "unity|blender"` và `netstat -ano | grep -E ":(6400|9876)"`.
