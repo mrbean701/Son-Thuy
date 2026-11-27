@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "higgsfield",
+  "name": "Higgsfield · Sinh ảnh & video",
+  "vendor": "Higgsfield",
+  "icon": "🎬",
+  "category": "AI 模型",
+  "summary": "35+ model sinh ảnh/video (FLUX, Kling, Seedance…) qua MCP, không cần API key",
+  "description": "Server MCP chính thức của Higgsfield (https://mcp.higgsfield.ai/mcp), đăng nhập bằng OAuth 2.1 + PKCE nên không phải dán API key. Mỗi lần gọi qua MCP đều TRỪ CREDIT tài khoản Higgsfield. Trong dự án Sơn Thủy: chỉ dùng cho idea art / moodboard ở bước 1 của D-019 — KHÔNG sinh sprite gameplay cuối (D-016 vẫn chặn).",
+  "tags": [
+    "Higgsfield",
+    "image",
+    "video",
+    "FLUX",
+    "Kling",
+    "OAuth",
+    "idea art"
+  ],
+  "published": true,
+  "featured": false,
+  "homepage": "https://higgsfield.ai/mcp",
+  "probeStatus": "unverified",
+  "auth": {
+    "mode": "oauth2-pkce",
+    "issuer": "https://mcp.higgsfield.ai",
+    "scope": "openid email offline_access",
+    "clientName": "DeepSeek Harness - MCP 连接器",
+    "tokenEndpointAuthMethod": "none",
+    "grantSharing": "connector"
+  },
+  "servers": [
+    {
+      "serverKey": "higgsfield",
+      "url": "https://mcp.higgsfield.ai/mcp",
+      "oauthResource": "https://mcp.higgsfield.ai/mcp",
+      "serverName": "higgsfield"
+    }
+  ]
+}
